@@ -5,13 +5,15 @@ package:
   version: {{ version }}
 
 source:
-  url: http://www.openfst.org/twiki/pub/FST/FstDownload/openfst-{{ version }}.tar.gz
+  url:
+    - http://www.openfst.org/twiki/pub/FST/FstDownload/openfst-{{ version }}.tar.gz
+    - https://mirrors.mit.edu/macports/distfiles/openfst/openfst-{{ version }}.tar.gz
   sha256: a8ebbb6f3d92d07e671500587472518cfc87cb79b9a654a5a8abb2d0eb298016
   patches:
     - patches/0001-Add-CMake-files-and-Windows-compat.patch                            # [not linux64]
 
 build:
-  number: 1
+  number: 2
   # ensures that packages using openfst as a host dependency get the right runtime dependence as well, see
   # https://conda-forge.org/docs/maintainer/pinning_deps.html#specifying-run-exports
   run_exports:
